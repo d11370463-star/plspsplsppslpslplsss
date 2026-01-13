@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陳宗揚｜首頁</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a class="brand" href="index.html">
+        <span class="dot" aria-hidden="true"></span>
+        <div><b>陳宗揚</b><small>PORTFOLIO</small></div>
+      </a>
+
+      <nav aria-label="主選單">
+        <ul>
+          <li><a class="active" href="index.html">首頁</a></li>
+          <li><a href="works.html">作品</a></li>
+          <li><a href="about.html">關於我</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="首頁主視覺">
+      <!-- 左：名片 -->
+      <div class="hero-left">
+        <div class="profile-card">
+          <div class="avatar" aria-hidden="true"></div>
+          <p class="name">陳宗揚</p>
+          <div class="card-line" aria-hidden="true"></div>
+          <p class="role">視覺 / 影像 / 設計</p>
+
+          <div class="social" aria-label="社群連結">
+            <a href="https://instagram.com/525_johnny" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+            <a href="#" aria-label="Behance">be</a>
+            <a href="mailto:johnny@gmail.com" aria-label="Email">@</a>
+          </div>
+
+          <div class="mini-bio">
+            <p class="bio">
+              我從畫畫出發，做設計也做 RWD。喜歡乾淨留白與微互動，
+              讓作品像作品一樣被閱讀。
+            </p>
+
+            <div class="contact">
+              <a href="https://instagram.com/525_johnny" target="_blank" rel="noopener">IG：525_johnny</a>
+              <a href="tel:0976567876">電話：0976-567-876</a>
+              <a href="mailto:johnny@gmail.com">Email：johnny@gmail.com</a>
+            </div>
+
+            <div class="tags">
+              <span class="tag">插畫</span>
+              <span class="tag">版面設計</span>
+              <span class="tag">色彩調教</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右：介紹 + 代表作品 -->
+      <div class="hero-right">
+        <span class="pill"><span class="mini-dot" aria-hidden="true"></span> 個人作品集</span>
+
+        <h1>Hello</h1>
+
+        <p class="lead">
+          我把繪畫的構圖感帶進設計與網頁：在意留白、字階與閱讀節奏，
+          也用小小的互動讓作品更有記憶點。
+        </p>
+
+        <div class="btn-row">
+          <a class="btn btn-fx" href="works.html">看作品</a>
+          <a class="btn btn-fx" href="about.html">關於我</a>
+        </div>
+
+        <div class="section" style="margin-top:18px;">
+          <h2>代表作品</h2>
+          <p>完美的肌肉線條</p>
+
+          <!-- ✅ 代表作品卡（只留一層 work，不要巢狀） -->
+          <div class="work" style="margin-top:12px;">
+            <div class="thumb thumb--contain">
+              <img src="images/avatar.jpg" alt="代表作品縮圖">
+            </div>
+
+            <h3>maso</h3>
+            <p>欸這要打甚麼 那春麗是非常好大腿的</p>
+
+            <div class="tags">
+              <span class="tag">插畫</span>
+              <span class="tag">構圖</span>
+              <span class="tag">色塊</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© <span id="y"></span> 陳宗揚｜Hand-coded in VS Code</div>
+      <div>RWD：800px / 400px 應該有喔✅</div>
+    </footer>
+  </main>
+
+  <!-- 背景互動層 -->
+  <div class="fx-bg" aria-hidden="true">
+    <span class="fx-blob b1"></span>
+    <span class="fx-blob b2"></span>
+    <span class="fx-cursor"></span>
+  </div>
+
+  <script>
+    // 年份
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // 背景滑鼠光暈
+    const cursor = document.querySelector('.fx-cursor');
+    const isTouch = matchMedia('(hover: none)').matches;
+    if (!isTouch && cursor) {
+      window.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top  = e.clientY + 'px';
+      });
+    } else if (cursor) cursor.style.display = 'none';
+
+    // 按鈕光暈跟著滑鼠位置
+    document.querySelectorAll('.btn-fx').forEach(btn=>{
+      btn.addEventListener('mousemove', (e)=>{
+        const r = btn.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * 100;
+        const y = ((e.clientY - r.top) / r.height) * 100;
+        btn.style.setProperty('--mx', x + '%');
+        btn.style.setProperty('--my', y + '%');
+      });
+    });
+  </script>
+</body>
+</html>

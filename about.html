@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>作品集｜關於我</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a class="brand" href="index.html">
+        <span class="dot" aria-hidden="true"></span>
+        <div><b>陳宗揚</b><small>PORTFOLIO</small></div>
+      </a>
+
+      <nav aria-label="主選單">
+        <ul>
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="works.html">作品</a></li>
+          <li><a class="active" href="about.html">關於我</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="padding:28px;">
+      <!-- ✅ 左邊主內容 -->
+      <div class="hero-right" style="padding:0;">
+        <span class="pill"><span class="mini-dot" aria-hidden="true"></span> About Me</span>
+        <h1 style="margin-top:12px;">關於我</h1>
+
+        <p class="lead">
+          我用畫面整理想法，從繪畫、設計到網頁，重視留白、字階與互動的手感。
+          希望作品不只是「放上去」，而是「被舒服地閱讀」。
+        </p>
+
+        <div class="section" style="margin-top:16px;">
+          <h2>技能 / 專長</h2>
+
+          <div class="skill-list">
+            <div class="skill-card">
+              <h3>視覺</h3>
+              <p>在創作時重視視覺敘事與閱讀動線，</p>
+            </div>
+
+            <div class="skill-card">
+              <h3>視覺設計</h3>
+              <p>字階、留白、色彩與一致性</p>
+            </div>
+
+            <div class="skill-card">
+              <h3>系統規劃</h3>
+              <p>在創作中會思考角色行為、鏡頭位置與空間關係，</p>
+            </div>
+          </div>
+
+          <h2 style="margin-top:18px;">更多資訊</h2>
+
+          <!-- ✅ 這裡才是你要的 about-grid（左邊放大、右邊不擠） -->
+          <div class="columns about-grid">
+            <div class="col about-left">
+              <ul class="list">
+                <li><b>常用工具</b><br><span style="color:var(--muted)">porcreat、ai</span></li>
+                <li><b>技能</b><br><span style="color:var(--muted)">召喚哥布林<code>&lt;picture&gt;</code>龍戲</span></li>
+                <li><b>興趣</b><br><span style="color:var(--muted)">插畫、構圖、排版、角色設計</span></li>
+              </ul>
+            </div>
+
+            <div class="col about-right">
+              <ul class="list">
+                <li><b>聯絡方式</b><br><span style="color:var(--muted)">IG：525_johnny</span></li>
+                <li><b>Email</b><br><span style="color:var(--muted)">johnny@gmail.com</span></li>
+                <li><b>電話</b><br><span style="color:var(--muted)">0956765432</span></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ✅ 右邊名片卡（獨立一欄，別塞進 columns 裡） -->
+      <div class="hero-left" style="flex:0 0 320px;">
+        <div class="profile-card" style="width:100%;">
+          <div class="avatar" aria-hidden="true"></div>
+          <p class="name">陳宗揚</p>
+          <div class="card-line" aria-hidden="true"></div>
+          <p class="role">DESIGN × VIDEO × WEB</p>
+
+          <p style="margin:12px 0 0;color:var(--muted);font-size:14px;">
+            我喜歡把作品做成「一眼就懂」的呈現：乾淨、耐看、有重點。
+          </p>
+
+          <div class="btn-row" style="margin-top:14px;">
+            <a class="btn btn-fx" href="works.html">看作品</a>
+            <a class="btn btn-fx" href="index.html">回首頁</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>我認為企鵝是會划水的</div>
+      <div>龍都會噴火了，我應該也會噴水✅</div>
+    </footer>
+  </main>
+
+  <!-- 背景互動層 -->
+  <div class="fx-bg" aria-hidden="true">
+    <span class="fx-blob b1"></span>
+    <span class="fx-blob b2"></span>
+    <span class="fx-cursor"></span>
+  </div>
+
+  <script>
+    const cursor = document.querySelector('.fx-cursor');
+    const isTouch = matchMedia('(hover: none)').matches;
+    if (!isTouch && cursor) {
+      window.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top  = e.clientY + 'px';
+      });
+    } else if (cursor) cursor.style.display = 'none';
+
+    document.querySelectorAll('.btn-fx').forEach(btn=>{
+      btn.addEventListener('mousemove', (e)=>{
+        const r = btn.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * 100;
+        const y = ((e.clientY - r.top) / r.height) * 100;
+        btn.style.setProperty('--mx', x + '%');
+        btn.style.setProperty('--my', y + '%');
+      });
+    });
+  </script>
+</body>
+</html>
